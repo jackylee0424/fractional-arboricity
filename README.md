@@ -9,7 +9,9 @@ vertex-arboricity of planar graphs*, [arXiv:2009.12189](https://arxiv.org/abs/20
 **It is false.** The 12-vertex bipartite planar quadrangulation W12 below has fractional
 vertex-arboricity exactly **37/23 ≈ 1.6087 > 8/5**. We also find that no triangle-free planar
 graph with at most 11 vertices is a counterexample, so 12 is the minimum order. That claim
-carries one caveat; see [Minimality](#minimality).
+carries one caveat; see [Minimality](#minimality). Going further, no bound 2 − ε holds: the
+supremum of va_f over triangle-free planar graphs is 2; see
+[Going further: the supremum is 2](#going-further-the-supremum-is-2).
 
 The fractional vertex-arboricity va_f(G) is the least k such that G has a fractional
 k-arborization. In BKKP's form, each vertex v gets a measurable set φ(v) ⊆ (0, k) of measure 1,
@@ -149,6 +151,49 @@ the two verifiers, since brute force over 2ⁿ subsets is too slow there.
 
 W24 already exceeds 5/3. For W16 only the lower bound is certified here (no cover file).
 
+## Going further: the supremum is 2
+
+BKKP remark that even a bound va_f ≤ 2 − ε for triangle-free planar graphs, for some ε > 0,
+"would already be interesting". The answer is negative.
+
+**Theorem.** For all integers D, k ≥ 1 there is a bipartite planar graph G(D,k) with
+
+  va_f(G(D,k)) ≥ 1 / ( (D+1)/(2D+1) + D/k ).
+
+So sup va_f = 2 over bipartite planar graphs, and over triangle-free planar graphs.
+
+- **Construction.** Two hubs p, q are joined through k new pairs (a, b), each of a, b adjacent
+  to both hubs. Each new pair gets the same structure inside it, recursively; at the last step
+  a pair is joined through k single vertices instead, which lie at depth D. G(D,k) has
+  2 + 2k + … + 2k^{D−1} + k^D vertices. A vertex at depth h gets weight 1/((2D+1)k^h), and an
+  induction shows that every induced forest has weight at most (D+1)/(2D+1) + D/k. For fixed
+  D the bound tends to 2 − 1/(D+1) as k → ∞.
+- **Upper side.** Bipartite graphs have va_f ≤ 2 (the two colour classes), and no finite
+  bipartite graph reaches 2. Triangle-free planar graphs are 3-degenerate, so they split into
+  two induced forests and have va ≤ 2 (also Raspaud–Wang).
+- **Examples.** The bound passes 8/5 only for fairly large members: G(2,17) (n = 325) has
+  va_f ≥ 85/53 ≈ 1.604, and G(3,26) (n = 18,982) has va_f ≥ 182/107 ≈ 1.701. W12 remains the
+  smallest counterexample to Conjecture 1.2; the family is about the limit.
+- **Proof:** [`supremum/PROOF.md`](supremum/PROOF.md).
+- **Referee:** GPT-6.2 Astra, verdict "CORRECT WITH FIXES"
+  ([`supremum/REVIEW.md`](supremum/REVIEW.md)). The fixes are incorporated in `PROOF.md`.
+- **Lean** ([`supremum/lean/`](supremum/lean/), same toolchain and definitions as `lean/`):
+  - `Bkkp.Sup.famGraph_lower`: the lower bound for all D, k ≥ 1 (and `famGraph_lower_BKKP`
+    for the measure form);
+  - `Bkkp.Sup.famGraph_planar`: every G(D,k) has a straight-line plane drawing;
+  - `Bkkp.Sup.sSup_bipartitePlanarValues : sSup bipartitePlanarValues = 2`, and the same for
+    the measure form;
+  - `Bkkp.Sup.no_bound_below_two`: no c < 2 bounds va_f on triangle-free planar graphs.
+
+  Each depends only on `[propext, Classical.choice, Quot.sound]`. Not formalised: the
+  triangle-free upper bound va_f ≤ 2 and non-attainment. As for `lean/`, Fáry's theorem is
+  used only informally, to justify the definition of planarity. To check and build:
+
+  ```sh
+  python supremum/check_family.py                         # exact checks of small G(D,k), ~10 s
+  cd supremum/lean && lake exe cache get && lake build    # about 40 s, about 7 GB RAM
+  ```
+
 ## What this does not refute
 
 - **Akiyama–Watanabe** (every bipartite planar graph has an induced forest on at least 5n/8
@@ -168,6 +213,8 @@ W24 already exceeds 5/3. For W16 only the lower bound is certified here (no cove
 - Naserasr, Pham, Pujol and Zhou refuted Conjecture 1.1 (*Fractional balanced chromatic number
   and arboricity of planar (signed) graphs*, arXiv:2505.16808; J. Graph Theory,
   doi:10.1002/jgt.70047).
+- Raspaud and Wang proved va ≤ 2 for planar graphs without 3-cycles (*On the
+  vertex-arboricity of planar graphs*, European J. Combin. 29 (2008)).
 - The Lean proof is built on Mathlib.
 
 ## Provenance
@@ -179,6 +226,8 @@ the results.
 - **Search, Lean proof and verifier A:** Claude Opus 5.5 agents. The search used local search
   and LP column generation over nested K₂,ₖ-type constructions.
 - **Verifier B:** GPT-6.2 Astra, written without seeing verifier A or the search code.
+- **Supremum is 2:** construction and proof by the search lane (Claude Opus 5.5); independent
+  referee report by GPT-6.2 Astra; Lean proof by Claude Opus 5.5.
 - **Agreement:** both verifiers agree exactly on all four witnesses. The brute force in
   `check.py` agrees on W12 and W16, and so did a separate brute-force re-check by the
   coordinating agent.
@@ -186,8 +235,8 @@ the results.
   before any search.
 - **Novelty:** a literature check on 2026-12-05 found no earlier counterexample to
   Conjecture 1.2 and no lower bound above 8/5. Please tell us if we missed one.
-- **Logs:** the agents' working notes are in `verifier-a/LOG.md`, `verifier-b/LOG.md` and
-  `lean/LOG.md`.
+- **Logs:** the agents' working notes are in `verifier-a/LOG.md`, `verifier-b/LOG.md`,
+  `lean/LOG.md` and `supremum/lean/LOG.md`.
 
 ## Layout
 
@@ -200,6 +249,9 @@ verifier-a/       verifier A (Claude Opus 5.5), with controls, tests and log
 verifier-b/       verifier B (GPT-6.2 Astra), with controls, tests and log
 lean/             Lean 4 + Mathlib proof
 minimality/       certificates that no graph with n <= 11 is a counterexample, and checkers
+supremum/         the supremum is 2: PROOF.md, referee report (REVIEW.md), exact checks
+                  (check_family.py, referee_check.py, compare_referee.py)
+supremum/lean/    Lean 4 + Mathlib proof of the supremum result
 ```
 
 Witness format (also read by both verifiers): `{"claim": "bkkp-vaf-violation", "n": …,

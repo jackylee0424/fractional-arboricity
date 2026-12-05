@@ -6,6 +6,8 @@ __pycache__/
 # Lean / Lake build outputs and downloaded packages
 lean/.lake/
 lean/build/
+supremum/lean/.lake/
+supremum/lean/build/
 
 # compiled search helper (minimality/mincert.py)
 minimality/build/
