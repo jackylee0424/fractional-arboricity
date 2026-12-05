@@ -1,0 +1,379 @@
+{
+ "q3_uniform": {
+  "file": "q3_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "total": "8",
+   "max_forest": "5",
+   "ratio": "8/5",
+   "source": "closed form: va_f(Q3) = 8/5 (BKKP); max induced forest of Q3 has 5 vertices; brute force over all 2^8 subsets"
+  }
+ },
+ "dodecahedron_uniform": {
+  "file": "dodecahedron_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "total": "20",
+   "max_forest": "14",
+   "ratio": "10/7",
+   "source": "closed form: va_f = 10/7 (SPEC); vertex-transitive so uniform weights optimal; brute force over all 2^20 subsets"
+  }
+ },
+ "k4_uniform": {
+  "file": "k4_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": true,
+   "triangle_free": false,
+   "total": "4",
+   "max_forest": "2",
+   "ratio": "2",
+   "source": "closed form: any 3 vertices of K4 form a triangle; brute force over all 2^4 subsets"
+  }
+ },
+ "k33_uniform": {
+  "file": "k33_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": false,
+   "triangle_free": true,
+   "total": "6",
+   "max_forest": "4",
+   "ratio": "3/2",
+   "source": "closed form: K3,3 non-planar (Kuratowski); max induced forest is a K1,3; brute force over all 2^6 subsets"
+  }
+ },
+ "tree_random_weights": {
+  "file": "tree_random_weights.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "ratio": "1",
+   "source": "closed form: a forest is its own maximum forest; brute force over all 2^15 subsets",
+   "total": "2827/42",
+   "max_forest": "2827/42"
+  }
+ },
+ "c5_uniform": {
+  "file": "c5_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "total": "5",
+   "max_forest": "4",
+   "ratio": "5/4",
+   "source": "closed form: delete one vertex of C5; brute force over all 2^5 subsets"
+  }
+ },
+ "k5_uniform_positive": {
+  "file": "k5_uniform_positive.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": false,
+   "triangle_free": false,
+   "total": "5",
+   "max_forest": "2",
+   "ratio": "5/2",
+   "source": "closed form: any 3 vertices of K5 form a triangle; brute force over all 2^5 subsets"
+  }
+ },
+ "q3_planted_v0_2": {
+  "file": "q3_planted_v0_2.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "source": "brute force; brute force over all 2^8 subsets",
+   "total": "9",
+   "max_forest": "6",
+   "ratio": "3/2"
+  }
+ },
+ "q3_planted_v5_7over3": {
+  "file": "q3_planted_v5_7over3.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "source": "brute force; brute force over all 2^8 subsets",
+   "total": "28/3",
+   "max_forest": "19/3",
+   "ratio": "28/19"
+  }
+ },
+ "q3_uniform_2over3": {
+  "file": "q3_uniform_2over3.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "ratio": "8/5",
+   "total": "16/3",
+   "max_forest": "10/3",
+   "source": "closed form: scaling invariance; ratio exactly at the threshold is not a violation; brute force over all 2^8 subsets"
+  }
+ },
+ "q3_test_threshold_3_2": {
+  "file": "q3_test_threshold_3_2.json",
+  "args": [
+   "--test-threshold",
+   "3/2"
+  ],
+  "expected": {
+   "status": "VIOLATED",
+   "ratio": "8/5",
+   "TEST_THRESHOLD_NOT_SPEC": true,
+   "source": "closed form; test-only threshold 3/2 < 8/5 exercises the VIOLATED branch; brute force over all 2^8 subsets",
+   "total": "8",
+   "max_forest": "5"
+  }
+ },
+ "two_cubes": {
+  "file": "two_cubes.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "ratio": "8/5",
+   "total": "16",
+   "max_forest": "10",
+   "source": "closed form: additivity over components"
+  }
+ },
+ "cube_plus_edge": {
+  "file": "cube_plus_edge.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "ratio": "10/7",
+   "source": "closed form: (8+2)/(5+2); brute force over all 2^10 subsets",
+   "total": "10",
+   "max_forest": "7"
+  }
+ },
+ "c4_c5_isolated": {
+  "file": "c4_c5_isolated.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "source": "closed form: drop the lightest vertex of each cycle; brute force over all 2^10 subsets",
+   "total": "329/20",
+   "max_forest": "917/60",
+   "ratio": "141/131"
+  }
+ },
+ "petersen_uniform": {
+  "file": "petersen_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": false,
+   "triangle_free": true,
+   "total": "10",
+   "max_forest": "7",
+   "ratio": "10/7",
+   "source": "closed form: Petersen is non-planar, decycling number 3; brute force over all 2^10 subsets"
+  }
+ },
+ "k5_subdivided": {
+  "file": "k5_subdivided.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": false,
+   "triangle_free": true,
+   "source": "closed form: subdivision of K5 is non-planar; brute force over all 2^15 subsets",
+   "total": "15",
+   "max_forest": "12",
+   "ratio": "5/4"
+  }
+ },
+ "k33_subdivided": {
+  "file": "k33_subdivided.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "planar": false,
+   "triangle_free": true,
+   "source": "closed form: subdivision of K3,3 is non-planar; brute force over all 2^15 subsets",
+   "total": "15",
+   "max_forest": "13",
+   "ratio": "15/13"
+  }
+ },
+ "grid4x4_uniform": {
+  "file": "grid4x4_uniform.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "source": "brute force; brute force over all 2^16 subsets",
+   "total": "16",
+   "max_forest": "12",
+   "ratio": "4/3"
+  }
+ },
+ "grid4x5_random": {
+  "file": "grid4x5_random.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "planar": true,
+   "triangle_free": true,
+   "source": "brute force; brute force over all 2^20 subsets",
+   "total": "49",
+   "max_forest": "45",
+   "ratio": "49/45"
+  }
+ },
+ "single_vertex": {
+  "file": "single_vertex.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "ratio": "1",
+   "source": "closed form; brute force over all 2^1 subsets",
+   "total": "5/3",
+   "max_forest": "5/3"
+  }
+ },
+ "q3_one_nonzero": {
+  "file": "q3_one_nonzero.json",
+  "args": [],
+  "expected": {
+   "status": "NOT_VIOLATED",
+   "ratio": "1",
+   "source": "closed form; brute force over all 2^8 subsets",
+   "total": "1",
+   "max_forest": "1"
+  }
+ },
+ "bad_float_weight": {
+  "file": "bad_float_weight.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_decimal_string": {
+  "file": "bad_decimal_string.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_negative_weight": {
+  "file": "bad_negative_weight.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_zero_denominator": {
+  "file": "bad_zero_denominator.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_all_zero": {
+  "file": "bad_all_zero.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_duplicate_edge": {
+  "file": "bad_duplicate_edge.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_self_loop": {
+  "file": "bad_self_loop.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_edge_range": {
+  "file": "bad_edge_range.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_weight_count": {
+  "file": "bad_weight_count.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_unknown_key": {
+  "file": "bad_unknown_key.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_duplicate_key": {
+  "file": "bad_duplicate_key.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_claim": {
+  "file": "bad_claim.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_n_bool": {
+  "file": "bad_n_bool.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ },
+ "bad_not_json": {
+  "file": "bad_not_json.json",
+  "args": [],
+  "expected": {
+   "status": "INVALID",
+   "source": "malformed input"
+  }
+ }
+}

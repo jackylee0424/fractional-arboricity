@@ -1,0 +1,10 @@
+{
+  "q3":           ["NOT_VIOLATED", true,  true,  "8",    "5",    "8/5"],
+  "dodecahedron": ["NOT_VIOLATED", true,  true,  "20",   "14",   "10/7"],
+  "k4":           ["INVALID",      true,  false, "4",    "2",    "2"],
+  "k33":          ["INVALID",      false, true,  "6",    "4",    "3/2"],
+  "tree":         ["NOT_VIOLATED", true,  true,  "7",    "7",    "1"],
+  "c5":           ["NOT_VIOLATED", true,  true,  "5",    "4",    "5/4"],
+  "k5":           ["INVALID",      false, false, "5",    "2",    "5/2"],
+  "q3_perturbed": ["NOT_VIOLATED", true,  true,  "17/2", "11/2", "17/11"]
+}
