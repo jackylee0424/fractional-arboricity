@@ -1,8 +1,19 @@
-# A counterexample to the Bonamy–Kardoš–Kelly–Postle 8/5 conjecture
+# All three Bonamy–Kardoš–Kelly–Postle fractional-arboricity conjectures are false
 
-**Conjecture 1.2** of M. Bonamy, F. Kardoš, T. Kelly and L. Postle, *Fractional
-vertex-arboricity of planar graphs*, [arXiv:2009.12189](https://arxiv.org/abs/2009.12189)
-(v1, 25 Sep 2020):
+M. Bonamy, F. Kardoš, T. Kelly and L. Postle, *Fractional vertex-arboricity of planar graphs*,
+[arXiv:2009.12189](https://arxiv.org/abs/2009.12189) (v1, 25 Sep 2020), state three
+conjectures. **All three are false.** Each refutation here has an explicit graph with weights,
+two independent exact verifiers, and a Lean 4 proof that uses only the standard axioms.
+
+| Conjecture | Claimed bound | Counterexample | Section |
+|---|---|---|---|
+| **1.1** planar graphs | va_f ≤ 2 | 25 vertices, va_f = 27/13. First refuted by Naserasr–Pham–Pujol–Zhou (34 vertices, 52/25). We also show the planar supremum is ≥ 44/21. | [Planar graphs](#planar-graphs-conjecture-11-and-the-52--ε-question) |
+| **1.2** triangle-free planar graphs | va_f ≤ 8/5 | W12, 12 vertices, va_f = 37/23 (minimum order). The triangle-free supremum is exactly 2. | [W12](#the-witness-w12), [supremum](#going-further-the-supremum-is-2) |
+| **1.3** planar graphs of girth ≥ 5 | va_f ≤ 10/7 | G7, 79 vertices, va_f ≥ 173/121. The girth-5 supremum is ≥ 13/9. | [Girth five](#girth-five-conjecture-13-is-false) |
+
+The rest of this page begins with Conjecture 1.2, the first one refuted here.
+
+**Conjecture 1.2:**
 
 > "Every triangle-free planar graph has fractional vertex-arboricity at most 8/5."
 
@@ -11,12 +22,7 @@ vertex-arboricity exactly **37/23 ≈ 1.6087 > 8/5**. We also find that no trian
 graph with at most 11 vertices is a counterexample, so 12 is the minimum order. That claim
 carries one caveat; see [Minimality](#minimality). Going further, no bound 2 − ε holds: the
 supremum of va_f over triangle-free planar graphs is 2; see
-[Going further: the supremum is 2](#going-further-the-supremum-is-2). For planar graphs with
-triangles we give a 25-vertex counterexample to Conjecture 1.1, values up to 94/45, and
-sup va_f ≥ 44/21; see [Planar graphs](#planar-graphs-conjecture-11-and-the-52--ε-question).
-Conjecture 1.3 (girth five, 10/7) is false as well; see
-[Girth five](#girth-five-conjecture-13-is-false). So all three conjectures of the paper fail,
-each with a checked witness and a Lean proof.
+[Going further: the supremum is 2](#going-further-the-supremum-is-2).
 
 The fractional vertex-arboricity va_f(G) is the least k such that G has a fractional
 k-arborization. In BKKP's form, each vertex v gets a measurable set φ(v) ⊆ (0, k) of measure 1,
