@@ -1,0 +1,13 @@
+name = "G5Bkkp"
+version = "0.1.0"
+defaultTargets = ["G5Bkkp"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+[[lean_lib]]
+name = "G5Bkkp"
+# large thread stack for the kernel evaluation of the certificate checks
+moreLeanArgs = ["--tstack=4000000"]

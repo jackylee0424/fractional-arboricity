@@ -73,11 +73,13 @@ def str_float(token):
 if __name__ == "__main__":
     raw = None
     try:
+        from memory_limit import install
+        install()
         if len(sys.argv) != 2:
             raise ValueError("usage: verify.py witness.json")
         raw = Path(sys.argv[1]).read_bytes()
         result = verify(raw)
     except Exception as exc:
-        result = dict(status="ERROR", reason=str(exc),
+        result = dict(status="ERROR", reason=("verifier memory limit reached" if isinstance(exc, MemoryError) else str(exc)),
                       witness_sha256=None if raw is None else hashlib.sha256(raw).hexdigest())
     print(json.dumps(result))

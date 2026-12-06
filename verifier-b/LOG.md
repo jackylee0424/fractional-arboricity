@@ -66,3 +66,49 @@ worst-case performance for graphs of these orders.
   Read failures and internal failures produce ERROR.
 - Certificate field names and tie breaking are unspecified. Outputs use
   rotation_system or kuratowski. Any maximizing forest suffices.
+
+## 2026-12-06 — separator ordering and memory ceiling
+
+The forest solver now tries a recursive separator-first order on pieces larger
+than 12 vertices. It enumerates vertex cuts of size one and two and minimizes
+largest remaining component size plus cut size. It orders the cut first, then
+each component contiguously. At each recursive call it compares that order
+with the previous BFS order by maximum frontier, then total frontier size.
+Only the vertex order changes. In particular a path through a finished piece
+still joins its two selected hubs in the partition. Any later path completing
+a cycle is rejected by the ordinary induced-forest transition. This preserves
+exactness including on graphs with no useful separator. Worst-case state count
+remains exponential in the selected order's frontier width.
+
+The CLI caps process virtual address space on Linux before reading the witness.
+It respects a tighter inherited limit. On Windows it installs a process-memory
+job limit (implemented but untested here). The ceiling is 7,000,000,000 bytes.
+Allocation failure returns a JSON ERROR. A Linux control forces failure under
+64 MiB and checks both the reason and input digest. In-process callers of
+verify() should set their own limit, as the benchmark does.
+
+Ran all 39 tests sequentially under a 2,000,000,000-byte address-space ceiling
+with `(ulimit -v 1953125; python3 -m pytest -q)` in 6.35 s. Existing verdict
+controls pass. New seeded, randomly relabeled planar blocks consist of fused
+pentagons with optional edge subdivisions, sharing only two outer-face hubs.
+The independent oracle enumerates interior subsets for each hub assignment,
+rejects cycles by union-find and maximizes over which single block may join
+the hubs. Compared optima at 11, 15, 20, 50, 60, 79, 80 and 90 vertices with
+nonuniform rational weights. Also checked full-graph brute force at the three
+small sizes. A second generator starts with a random plane triangulation and
+retains edges in shuffled order if no cycle of length below five is created.
+Exercised it at 17, 20, 60, 79 and 90 vertices, with brute force at 17 and 20.
+
+Fresh Linux Python process per row, same 2 GB ceiling, seed 984+n.
+Run `python3 hard_controls.py N` for each row. Wall time covers verify(raw),
+including certificates and the attainer check. Peak RSS covers the entire
+process including interpreter startup and graph generation.
+
+| n | edges | BFS frontier | selected frontier | wall (s) | peak RSS (KiB) |
+|---:|---:|---:|---:|---:|---:|
+| 40 | 54 | 8 | 4 | 0.0104 | 16960 |
+| 60 | 82 | 12 | 4 | 0.0329 | 17120 |
+| 80 | 110 | 16 | 4 | 0.0671 | 17120 |
+
+The withheld graph was unavailable. These measurements apply to synthetic
+inputs. All edits and inspections of verifier implementations stayed within B.

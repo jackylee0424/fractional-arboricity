@@ -11,7 +11,12 @@ vertex-arboricity exactly **37/23 ≈ 1.6087 > 8/5**. We also find that no trian
 graph with at most 11 vertices is a counterexample, so 12 is the minimum order. That claim
 carries one caveat; see [Minimality](#minimality). Going further, no bound 2 − ε holds: the
 supremum of va_f over triangle-free planar graphs is 2; see
-[Going further: the supremum is 2](#going-further-the-supremum-is-2).
+[Going further: the supremum is 2](#going-further-the-supremum-is-2). For planar graphs with
+triangles we give a 25-vertex counterexample to Conjecture 1.1, values up to 94/45, and
+sup va_f ≥ 44/21; see [Planar graphs](#planar-graphs-conjecture-11-and-the-52--ε-question).
+Conjecture 1.3 (girth five, 10/7) is false as well; see
+[Girth five](#girth-five-conjecture-13-is-false). So all three conjectures of the paper fail,
+each with a checked witness and a Lean proof.
 
 The fractional vertex-arboricity va_f(G) is the least k such that G has a fractional
 k-arborization. In BKKP's form, each vertex v gets a measurable set φ(v) ⊆ (0, k) of measure 1,
@@ -194,17 +199,124 @@ So sup va_f = 2 over bipartite planar graphs, and over triangle-free planar grap
   cd supremum/lean && lake exe cache get && lake build    # about 40 s, about 7 GB RAM
   ```
 
+## Planar graphs: Conjecture 1.1 and the 5/2 − ε question
+
+Conjecture 1.1 of the same paper says every planar graph has va_f ≤ 2. Naserasr, Pham, Pujol
+and Zhou (NPPZ, [arXiv:2505.16808](https://arxiv.org/abs/2505.16808)) refuted it with a
+34-vertex graph of va_f = 52/25. BKKP also ask whether va_f ≤ 5/2 − ε for planar graphs, for
+some ε > 0; 5/2 is the upper bound from Borodin's acyclic 5-colouring. We give a smaller
+counterexample, larger values, and a better lower bound on the supremum. All of it is proved in
+Lean.
+
+| Witness | n | m | va_f | ≈ | Construction |
+|---|---|---|---|---|---|
+| [`vaf-gt2-n25`](planar/witnesses/vaf-gt2-n25.json) | 25 | 68 | = 27/13 | 2.0769 | an edge uv with NPPZ's gadget W and a reconstructed Albertson–Berman gadget glued on it |
+| [`rec-n35`](planar/witnesses/rec-n35.json) | 35 | 96 | = 25/12 | 2.0833 | an 11-vertex triangulation with W on 3 edges |
+| [`rec-n47`](planar/witnesses/rec-n47.json) | 47 | 130 | = 71/34 | 2.0882 | the pentagonal bipyramid with W on each of its 5 rim edges |
+| [`rec-n59`](planar/witnesses/rec-n59.json) | 59 | 165 | = 94/45 | 2.0889 | the 11-vertex triangulation with W on 6 edges |
+
+- **Conjecture 1.1 fails at 25 vertices.** The previous smallest counterexamples were
+  NPPZ's 34-vertex graph (52/25) and the 29-vertex Albertson–Berman graph of Cames van
+  Batenburg, Goedgebeur and Jooken ([arXiv:2608.23260](https://arxiv.org/abs/2608.23260);
+  uniform weights, 29/14). The 25-vertex graph needs non-uniform weights: its largest induced
+  forest has 13 vertices, so n/a = 25/13 < 2, consistent with their result that
+  Albertson–Berman counterexamples need at least 29 vertices.
+- **Records.** The three larger graphs all exceed NPPZ's 52/25, which was the best value we
+  found in print.
+- **The supremum is at least 44/21 ≈ 2.0952.** An explicit chain of bipyramids with gadgets
+  glued on edges gives planar graphs G_j with va_f(G_j) ≥ (396·3^j − 18)/(189·3^j − 5), which
+  tends to 44/21. For example, G_1 (355 vertices) has va_f ≥ 585/281 ≈ 2.0819, and G_2 (1066
+  vertices) has va_f ≥ 1773/848 ≈ 2.0908.
+  - Proof: [`planar/PROOF.md`](planar/PROOF.md), by hand. It was refereed independently
+    (GPT-6.2 Astra: correct).
+  - Whether the supremum is 5/2 remains open.
+- **Checks.** `python planar/check_planar.py` (about 10 s) runs both verifiers on every witness
+  and compares the Lean data with the JSON files. The verifiers were written for Conjecture
+  1.2, so they flag these graphs INVALID for containing triangles. They still compute
+  planarity and the exact maximum forest weight, and they agree on all four witnesses.
+- **Lean** ([`planar/lean/`](planar/lean/), same toolchain and definitions as `lean/`):
+  - `Bkkp.bkkp_conjecture11_false`: Conjecture 1.1 is false, in the LP form (also in the
+    measure form and with the attained-value form);
+  - `Bkkp.planar_n25`, `planar_record_n35`, `planar_record_n47`, `planar_record_n59`: each graph
+    is planar, and its va_f equals the value in the table (lower bound by weights, upper bound
+    by an explicit forest cover);
+  - `Bkkp.planar_family j`: G_j is planar with the lower bound above, for every j;
+  - `Bkkp.planarSupAtLeast_44_21`: for every ε > 0 some planar graph has va_f > 44/21 − ε.
+
+  Each depends only on `[propext, Classical.choice, Quot.sound]`. To build: `cd planar/lean &&
+  lake exe cache get && lake build` (about 3 minutes with 8 threads, about 13 GB RAM; it needs
+  `ulimit -s unlimited`).
+- **Novelty:** a literature check on 2026-12-06 found no planar graph with va_f above 52/25, no
+  lower bound on the supremum above 52/25, and no counterexample to Conjecture 1.1 with fewer
+  than 29 vertices. Please tell us if we missed one.
+
+## Girth five: Conjecture 1.3 is false
+
+BKKP's Conjecture 1.3:
+
+> "Every planar graph of girth at least five has fractional vertex-arboricity at most 10/7."
+
+The dodecahedron attains 10/7, and BKKP prove va_f ≤ 2 − 1/324 for this class (their Theorem
+1.4). **The conjecture is false.** The 79-vertex planar graph G7 of girth 5 has
+**va_f(G7) ≥ 173/121 ≈ 1.42975 > 10/7 ≈ 1.42857** (173 · 7 = 1211 > 1210 = 10 · 121).
+
+- **Construction.** B11 is a 13-vertex planar block of girth 5 with two non-adjacent
+  terminals p, q: an 11-vertex inner part plus the two terminals. G7 is seven copies of B11
+  glued at p and q, which become two hubs of degree 14. The weights, over a common denominator
+  of 1211, are:
+  - 91 on each hub;
+  - 14 on the four inner vertices of each copy adjacent to a hub;
+  - 13 on the other seven inner vertices.
+- **Why it works.** An induced forest restricts to a forest in each copy. If it contains both
+  hubs, at most one copy can join them; two would close a cycle. An exhaustive check of B11's
+  2^13 subsets bounds each copy's share in every hub state. Summing gives
+  max_F y(F) = 847/1211 = 121/173.
+- **The family.** k copies give va_f ≥ (26k − 9)/(18k − 5). This exceeds 10/7 exactly when
+  k ≥ 7, and tends to 13/9 ≈ 1.444. So the supremum over planar graphs of girth ≥ 5 is at least
+  13/9.
+- **The integral version holds here.** Kowalik, Lužar and Škrekovski conjecture that a planar
+  graph of girth ≥ 5 has an induced forest on at least 7n/10 vertices. G7 does not contradict
+  this: a(G7) = 63 ≥ 55.3. The counterexample needs non-uniform weights, so the fractional
+  generalisation fails while the integral conjecture is untouched.
+- **Checks.** `python girth5/check_girth5.py` (a few seconds) does the following:
+  - checks the hashes;
+  - computes the girth exactly (5);
+  - runs both verifiers, which agree that G7 is planar and triangle-free with maximum forest
+    weight 121/173;
+  - checks a(G7) = 63;
+  - compares the Lean data with the JSON files.
+
+  Verifier B needed a new vertex ordering for graphs with small separators like this one; see
+  `verifier-b/LOG.md`, 2026-12-06. Its earlier verdicts are unchanged.
+- **Lean** ([`girth5/lean/`](girth5/lean/), same definitions as `lean/`):
+  - `Bkkp.bkkp_conjecture13_false : ¬ BKKPConjecture13`, also in the measure form, the
+    attained form, and with Mathlib's `girth` in place of `egirth`. Girth ≥ 5 is
+    `5 ≤ G.egirth`, which is proved equivalent to "every cycle has length ≥ 5";
+  - `Bkkp.Gk_spec k`: for every k ≥ 3, G_k is planar, has girth ≥ 5, and has
+    va_f ≥ (26k − 9)/(18k − 5);
+  - `Bkkp.exists_planar_girth5_gt`: every c < 13/9 is exceeded by some planar graph of girth
+    ≥ 5.
+
+  Each depends only on `[propext, Classical.choice, Quot.sound]`. Only lower bounds are
+  formalised; the exact value va_f(G7) = 173/121, from an exact LP, is not. To build:
+  `cd girth5/lean && lake exe cache get && lake build` (about 4 minutes with 8 threads, about
+  20 GB RAM; it needs `ulimit -s unlimited`).
+- **Novelty:** a literature check on 2026-12-06 found no planar graph of girth 5 with
+  va_f > 10/7, and no lower bound on the supremum above 10/7. Please tell us if we missed one.
+
 ## What this does not refute
 
 - **Akiyama–Watanabe** (every bipartite planar graph has an induced forest on at least 5n/8
   vertices) is *not* refuted. W12's largest induced forest has a(W12) = 9 ≥ 7.5 = 5·12/8
   vertices, and W16 has a = 12 ≥ 10 (both by brute force in `check.py`; not in Lean). The
   counterexample needs non-uniform weights: uniform weights only give n/a(W12) = 4/3.
-- **Conjecture 1.3** of the same paper (planar graphs of girth ≥ 5 have va_f ≤ 10/7) remains
-  open. Our witnesses have girth 4.
-- **Conjecture 1.1** (planar graphs have va_f ≤ 2) was already refuted by Naserasr, Pham,
+- **Kowalik–Lužar–Škrekovski** (planar graphs of girth ≥ 5 have an induced forest on at least
+  7n/10 vertices) is *not* refuted. G7 has a(G7) = 63 ≥ 55.3; see
+  [Girth five](#girth-five-conjecture-13-is-false).
+- **Conjecture 1.1** (planar graphs have va_f ≤ 2) was first refuted by Naserasr, Pham,
   Pujol and Zhou, [arXiv:2505.16808](https://arxiv.org/abs/2505.16808), with va_f = 52/25.
-  Their graphs contain triangles, so they do not bear on Conjecture 1.2.
+  Their graphs, and ours in [Planar graphs](#planar-graphs-conjecture-11-and-the-52--ε-question),
+  contain triangles, so they do not bear on Conjecture 1.2.
 
 ## Credits
 
@@ -228,6 +340,12 @@ the results.
 - **Verifier B:** GPT-6.2 Astra, written without seeing verifier A or the search code.
 - **Supremum is 2:** construction and proof by the search lane (Claude Opus 5.5); independent
   referee report by GPT-6.2 Astra; Lean proof by Claude Opus 5.5.
+- **Planar graphs:** found by a search over edge-gadget constructions (exact profile tables,
+  value iteration; Claude Opus 5.5). Certified by both verifiers; the 44/21 proof was
+  refereed by GPT-6.2 Astra; Lean proof by Claude Opus 5.5.
+- **Girth five:** found by a GPU enumeration of two-terminal girth-5 blocks with exact
+  profile LPs (Claude Opus 5.5). Certified by both verifiers, with verifier B's ordering fix by
+  GPT-6.2 Astra written without seeing the witness. Lean proof by Claude Opus 5.5.
 - **Agreement:** both verifiers agree exactly on all four witnesses. The brute force in
   `check.py` agrees on W12 and W16, and so did a separate brute-force re-check by the
   coordinating agent.
@@ -252,6 +370,10 @@ minimality/       certificates that no graph with n <= 11 is a counterexample, a
 supremum/         the supremum is 2: PROOF.md, referee report (REVIEW.md), exact checks
                   (check_family.py, referee_check.py, compare_referee.py)
 supremum/lean/    Lean 4 + Mathlib proof of the supremum result
+planar/           planar graphs (Conjecture 1.1, records, sup >= 44/21): witnesses/,
+                  PROOF.md, check_planar.py, lean/ (Lean 4 + Mathlib proof)
+girth5/           girth five (Conjecture 1.3): witnesses/ (G7, block B11),
+                  check_girth5.py, lean/ (Lean 4 + Mathlib proof)
 ```
 
 Witness format (also read by both verifiers): `{"claim": "bkkp-vaf-violation", "n": …,

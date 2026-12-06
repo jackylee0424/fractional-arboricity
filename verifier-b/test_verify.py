@@ -1,3 +1,5 @@
+import hashlib
+import sys
 import json
 
 import pytest
@@ -51,3 +53,43 @@ def test_disconnected_zero_weights():
     verdict = verify(json.dumps(data).encode())
     assert verdict["ratio"] == "1" and verdict["total"] == "25/77"
     assert len(verdict["rotation_system"]) == 9
+
+
+@pytest.mark.parametrize("n", [11, 15, 20, 50, 60, 79, 80, 90])
+def test_hub_blocks(n):
+    from hard_controls import hubs, oracle
+    data, blocks = hubs(n, 984 + n)
+    verdict = verify(json.dumps(data).encode())
+    assert verdict["planar"] and verdict["triangle_free"]
+    value = Fraction(verdict["max_forest"])
+    assert value == oracle(data, blocks)
+    if n <= 20:
+        assert value == brute(data)[0]
+
+
+@pytest.mark.parametrize("n", [17, 20, 60, 79, 90])
+def test_random_planar(n):
+    from hard_controls import random_planar
+    data = random_planar(n)
+    verdict = verify(json.dumps(data).encode())
+    assert verdict["planar"] and verdict["triangle_free"]
+    if n <= 20:
+        assert Fraction(verdict["max_forest"]) == brute(data)[0]
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux address-space cap")
+def test_memory_error_verdict(tmp_path):
+    import resource
+    import subprocess
+    path = tmp_path / "oversized.json"
+    raw = b'{"claim":"bkkp-vaf-violation","n":2000000,"edges":[]}'
+    path.write_bytes(raw)
+
+    def tight_limit():
+        resource.setrlimit(resource.RLIMIT_AS, (64 << 20, 64 << 20))
+
+    result = subprocess.check_output([sys.executable, str(HERE / "verify.py"), str(path)],
+                                     preexec_fn=tight_limit)
+    error = json.loads(result)
+    assert error["status"] == "ERROR" and "memory" in error["reason"]
+    assert error["witness_sha256"] == hashlib.sha256(raw).hexdigest()
